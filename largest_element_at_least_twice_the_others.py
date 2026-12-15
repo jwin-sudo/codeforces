@@ -1,7 +1,7 @@
-'''
+"""
 ## Largest Element at Least Twice the Others
 
-Given an array of integers with exactly one largest element, determine whether the largest element is at least 
+Given an array of integers with exactly one largest element, determine whether the largest element is at least
 twice as big as every other number in the array. If it is, return its index. Otherwise, return `-1`.
 
 Constraints:
@@ -76,13 +76,14 @@ if num > largest
 else num > second_largest
 
 largest >= 2 * secondLargest ? largest (index) : -1
-'''
+"""
+
 
 def largest_element_at_least_twice(arr):
     arr_tpl = [(num, idx) for idx, num in enumerate(arr)]
     print(arr_tpl)
 
-    sorted_arr_tpl = sorted(arr_tpl, key = lambda x: x[0])
+    sorted_arr_tpl = sorted(arr_tpl, key=lambda x: x[0])
 
     print(sorted_arr_tpl)
 
@@ -95,15 +96,21 @@ def largest_element_at_least_twice(arr):
             secondLargest = firstLargest
             firstLargest = item[0]
             continue
-        
-        if item[0] < firstLargest and (secondLargest is not None and item[0] > secondLargest):
+
+        if item[0] < firstLargest and (
+            secondLargest is not None and item[0] > secondLargest
+        ):
             secondLargest = item[0]
-    
-    if firstLargest / secondLargest >= 2:
+
+    if (
+        secondLargest is not None
+        and secondLargest > 0
+        and firstLargest >= secondLargest * 2
+    ):
         return arr.index(firstLargest)
     else:
         return -1
-        
+
 
 arr = [3, 6, 1, 0]
 
@@ -111,9 +118,8 @@ print(largest_element_at_least_twice(arr))
 
 arr = [1, 2, 4]
 
-print(largest_element_at_least_twice(arr)) #2
+print(largest_element_at_least_twice(arr))  # 2
 
-arr =  [3, 2, 1]
+arr = [3, 2, 1]
 
-print(largest_element_at_least_twice(arr)) #-1
-
+print(largest_element_at_least_twice(arr))  # -1
